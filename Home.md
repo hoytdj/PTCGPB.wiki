@@ -1,17 +1,4 @@
 # Pokemon TCG Pocket Bot
-## Table of Contents
-- [Install](#install)
-- [Setup](#setup)
-  - [Friend ID](#1-friend-id)
-  - [Instance Settings](#2-instance-settings)
-  - [Time Settings](#3-time-settings)
-  - [System Settings](#4-system-settings)
-  - [God Pack Settings](#5-god-pack-settings)
-  - [Pack Selection](#6-pack-selection)
-  - [Card Detection](#7-card-detection)
-  - [Discord Settings](#8-discord-settings)
-  - [Heartbeat Settings](#9-heartbeat-settings)
-  - [Download Settings](#10-download-settings)
 ## Install
 
 ## Setup
