@@ -107,22 +107,16 @@ Check any booster pack(s) you wish for the bot to open. Each run, packs will be 
 - **Save Crowns**, **Save Shiny**, **Save Immersives** - These cards will invalidate a God Pack and typically the account will not be saved. When checked, these invalid GPs will still be saved.
 
 #### 8) Discord Settings
-- **Discord ID**
-- **Webhook URL**
-- **Send Account XML** (checkbox)
-
-Use this section to link the bot with your Discord for updates or results
+- **Discord ID** - Your [Discord ID](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID).
+- **Webhook URL** - Discord Webhook URL to use for sending found pack alerts. 
+- **Send Account XML** (checkbox) - When checked, the extracted account XML for rolling accounts is included Discord found pack alert. This can be useful for GP rolling groups, as anyone can inject the account to check for WP thanks.
 
 #### 9) Heartbeat Settings
-- **Discord Heartbeat** (checkbox)
-- **Name**
-- **Webhook URL**
-- **Heartbeat Delay (min)**
-
-Periodically sends pings to Discord to show the bot is active.
+- **Discord Heartbeat** (checkbox) - When checked, the bot will also send periodic "heartbeat" messages with the current status of all instances, to show the bot is active.
+- **Name** - Identifier used in the heartbeat messages. Many groups use Discord ID here, but others may prefer a more readable identifier.
+- **Webhook URL** - Discord Webhook URL to use for sending heartbeat messages.
+- **Heartbeat Delay (min)** - Time (in minutes) between each heartbeat message. You should never make this number lower than your average run time. Default is 30min and nothing under 10min is recommended.
 
 #### 10) Download Settings
-- **ids.txt API**
+- **ids.txt API** - 
 - **vip_ids.txt (GP Test Mode) API**
-
-Used to pull or sync external ID lists or test data.
