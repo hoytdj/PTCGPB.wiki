@@ -1,4 +1,22 @@
 # Pokemon TCG Pocket Bot
+## Running the bot
+### Feature 1: Rolling for God Packs (GPs) 🌟
+- Rerolls accounts opening 1 to 5 packs in mere minutes, from account creation to deletion stopping an instance if it gets a god pack.
+- It can run behind windows in the background (not minimized) and does not take control of your mouse or keyboard!
+- [Gif of a bot run](https://i.imgur.com/DfqAp7c.gif)
+
+### Feature 2: God Pack (GP) Test 🧪
+This feature is available on the Main instance only and is so you can verify if a god pack is alive or not. When toggled on, the bot will automatically remove all non-VIP friends (i.e., friends that may have pulled a live GP). When all non-VIP friends have been removed, the bot will pause, giving you the opportunity to navigate to Wonder Picks and look for God Packs. When you're ready to continue, simply toggle "GP Test" mode off. VIP friends are specified in the `vip_ids.txt` file. List friend codes each on their own line.
+
+**Why would you want this?**
+
+**Managing your friend list is as easy as one click!** 🖱️ The bot will automatically take care of removing dead accounts, dud accounts, or simply accounts that just haven't finished rolling.
+
+[YouTube Demo & Brief Tutorial](https://youtu.be/EHEwbdloBjM)
+
+### Feature 3: Extract and Inject Accounts 📱
+In the Accounts folder you will find an inject and extract ahk script. This is so you can inject or extract XML data which is where the accounts log-in info is saved. Run it and input the required info.
+
 ## Install
 #### Step 1: Install AutoHotKey
 - Download and install [AutoHotKey v1.x](https://www.autohotkey.com/download/ahk-install.exe)
@@ -30,8 +48,8 @@
 - Drag and drop into your MuMu instance.
 - Do not move the app from where it is placed on the home screen.
 - Manually open the game.
-- Click the "PM" logo in top left > cog wheel > save preferences > cog wheel > minimize. 🎗️ TODO: grab screenshot
-- Go through the game until it finishes downloading the initial ~600 mb download. 🎗️ TODO: I think this is closer to a GB now.
+- Click the "PM" logo in top left > cog wheel > save preferences > cog wheel > minimize.
+- Go through the game until it finishes downloading the initial ~1000 mb download.
 
 #### Step 4: Windows settings
 - ❗**Change scale to 125% or 100% in your windows settings.** Press windows key > Type "display settings" > Look for the scale setting and change it to 100% or 125% for all of your monitors.
@@ -89,7 +107,7 @@ Alternatively, you can list Friend Codes for any main accounts you want to add i
 - **1 Pack Method** (checkbox) - Compatible with "Inject" or "Pack" methods above. When checked only 1 pack will be opened during each run.
 - **Menu Delete Account** (checkbox) - Only compatible with "Pack" methods. When checked, roll accounts will be deleted, rather than removing friends at the end of a run. When not checked, account XML will be saved off for later use with the "Inject" method.
 
-##### Note on GP Test Mode 🧪:
+🧪 **Note on GP Test Mode:**
 - When clearing accounts from Main for GP Test mode, packs with star counts not matching your threshold will be ignored (i.e., they will not be counted as VIP accounts and will be removed).
 - If pack name is "Shining", it will take the minimum 2 star setting for Shining Revelry pack
 - If pack name is any other pack, it will take the regular minimum 2 star setting.
@@ -118,5 +136,22 @@ Check any booster pack(s) you wish for the bot to open. Each run, packs will be 
 - **Heartbeat Delay (min)** - Time (in minutes) between each heartbeat message. You should never make this number lower than your average run time. Default is 30min and nothing under 10min is recommended.
 
 #### 10) Download Settings
-- **ids.txt API** - 
-- **vip_ids.txt (GP Test Mode) API**
+- **ids.txt API** - Friend IDs (codes) for each rolling instance to add (see [Friend ID](#1-friend-id) above). Each friend code should be listed on it's own line. For example:
+```
+0732320089993732
+8076495484487199
+2666277997152062
+```
+- **vip_ids.txt (GP Test Mode) API** 🧪 - Friend IDs (codes) to keep during GP testing. Non-VIP accounts will be unfriended by main (see [God Pack (GP) Test](#feature-2-god-pack-gp-test-) above). Supported data elements are friend ID (code), friend name (in game name), star count of found pack, booster of found pack. At a minimum, you must include either the friend ID (code) or friend name (in game name). Including both will improve account matching accuracy. Including the star count and/or booster will apply additional filtering (see [Note on GP Test mode](https://github.com/hoytdj/PTCGPB/wiki/Home/_edit#5-god-pack-settings) above for details). If pack star information is not provided, the account will NOT be excluded from the VIP list. Example file content:
+
+```
+0735520049083732 | Nate0562 | 1/5 | Shining
+8076495483324199 | CheryS6334 | 4/5 | Arceus
+2666277563052062 | CCdarumaka | 3/5 |
+ | CCdarumaka | 3/5
+0432320089993732
+9113546477664971 |  | 5/5 | Charizard
+```
+
+## License
+This project is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0), which allows you to use, modify, and share the software only for non-commercial purposes. Commercial use, including using the software to provide paid services or selling it (even if donations are involved), is not allowed under this license.
